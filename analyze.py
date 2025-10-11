@@ -100,8 +100,8 @@ def main():
     main entry point for the analysis script.
     """
     console.print(Panel("[bold cyan]gds analysis script[/bold cyan]"))
-    jsonl_path = "gds_output/results.jsonl"
-    csv_path = "gds_output/results.csv"
+    jsonl_path = "gds/gds_output/results.jsonl"
+    csv_path = "gds/gds_output/results.csv"
 
     results = []
     if os.path.exists(jsonl_path):

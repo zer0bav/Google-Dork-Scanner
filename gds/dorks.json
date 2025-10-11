@@ -12,7 +12,9 @@
       "filetype:pptx",
       "filetype:txt",
       "filetype:csv",
-      "filetype:log"
+      "filetype:log",
+      "filetype:rtf",
+      "filetype:odt"
     ]
   },
   "backups_and_archives": {
@@ -28,25 +30,29 @@
       "filetype:backup",
       "\"backup.sql\"",
       "\"dump.sql\"",
-      "\"db_backup\""
+      "\"db_backup\"",
+      "\".tar.gz\"",
+      "\"site_backup\""
     ]
   },
   "indexing_and_directory_listing": {
     "description": "open directories, indexing, and parent directory listings.",
     "risk": "low",
     "dorks": [
-        "Index of /",
-        "Parent Directory",
-        "index of admin",
-        "index of backup",
-        "index of db",
-        "index of .git/",
-        "index of .svn/",
-        "index of .hg/",
-        "index of .idea",
-        "index of .vscode"
+      "Index of /",
+      "Parent Directory",
+      "index of admin",
+      "index of backup",
+      "index of db",
+      "index of .git/",
+      "index of .svn/",
+      "index of .hg/",
+      "index of .idea",
+      "index of .vscode",
+      "\"Index of\" \"backup\"",
+      "\"Index of\" \"uploads\""
     ]
-      },
+  },
   "login_and_admin_panels": {
     "description": "login and admin panels, cms logins.",
     "risk": "medium",
@@ -61,7 +67,9 @@
       "intitle:admin",
       "intitle:dashboard",
       "inurl:/admin/login",
-      "inurl:/user/login"
+      "inurl:/user/login",
+      "inurl:signin",
+      "inurl:auth"
     ]
   },
   "cms_and_platforms": {
@@ -77,7 +85,9 @@
       "inurl:shopify",
       "inurl:moodle",
       "inurl:laravel",
-      "inurl:django"
+      "inurl:django",
+      "inurl:/system/ajax",
+      "inurl:drupal"
     ]
   },
   "vcs_and_source_repos": {
@@ -91,7 +101,9 @@
       "filetype:patch",
       "filetype:diff",
       "filetype:composer.json",
-      "filetype:package.json"
+      "filetype:package.json",
+      "inurl:.git/objects",
+      "inurl:.git/HEAD"
     ]
   },
   "error_and_debug": {
@@ -104,7 +116,9 @@
       "\"java.lang.nullpointerexception\"",
       "\"traceback (most recent call last)\"",
       "\"fatal error\"",
-      "\"exception in thread\""
+      "\"exception in thread\"",
+      "\"Notice: Undefined variable\"",
+      "\"on line\" \"Fatal error\""
     ]
   },
   "iot_and_devices": {
@@ -120,7 +134,9 @@
       "inurl:/config",
       "intitle:\"printer\" \"hp\" \"web\"",
       "inurl:/pws?",
-      "inurl:printers/view"
+      "inurl:printers/view",
+      "intitle:\"DVR\" \"login\"",
+      "inurl:axis-cgi"
     ]
   },
   "cloud_and_storage": {
@@ -131,7 +147,9 @@
       "site:storage.googleapis.com \"index of\"",
       "site:blob.core.windows.net \"index of\"",
       "site:amazonaws.com \"acl\"",
-      "\"bucket\" \"index of\" filetype:txt"
+      "\"bucket\" \"index of\" filetype:txt",
+      "site:*.s3.amazonaws.com \"password\"",
+      "site:storage.googleapis.com \"credentials\""
     ]
   },
   "databases_and_sql": {
@@ -145,7 +163,9 @@
       "\"database.sql\"",
       "\"backup.sql\"",
       "\"adminer.php\"",
-      "inurl:phpmyadmin"
+      "inurl:phpmyadmin",
+      "\"mysqldump\" \"--result-file\"",
+      "\"export database\" filetype:sql"
     ]
   },
   "credentials_and_secrets": {
@@ -153,13 +173,15 @@
     "risk": "critical",
     "sensitive": true,
     "dorks": [
-      "filetype:env \"db_password\"",
+      "filetype:env \"DB_PASSWORD\"",
       "intext:\"aws_access_key_id\"",
       "intext:\"aws_secret_access_key\"",
       "intext:\"private key\" filetype:txt",
-      "intext:\"-----begin private key-----\"",
+      "intext:\"-----BEGIN PRIVATE KEY-----\"",
       "filetype:json \"token\"",
-      "filetype:yaml \"secret\""
+      "filetype:yaml \"secret\"",
+      "\"PRIVATE_KEY\" filetype:pem",
+      "\"-----BEGIN RSA PRIVATE KEY-----\""
     ]
   },
   "apis_and_tokens": {
@@ -172,7 +194,9 @@
       "intext:\"access_token\"",
       "intext:\"authorization: bearer\"",
       "intext:\"webhook\"",
-      "intext:\"jwt\""
+      "intext:\"jwt\"",
+      "\"bearer\" \"token\"",
+      "\"x-api-key\" \"{\""
     ]
   },
   "ci_cd_and_build": {
@@ -183,7 +207,9 @@
       "inurl:.gitlab-ci.yml",
       "inurl:travis.yml \"deploy\"",
       "filetype:zip \"artifact\"",
-      "filetype:tar \"build\""
+      "filetype:tar \"build\"",
+      "inurl:circleci",
+      "inurl:github/workflows"
     ]
   },
   "gov_and_edu": {
@@ -194,7 +220,8 @@
       "site:.gov filetype:doc",
       "site:.edu filetype:ppt",
       "site:.edu syllabus",
-      "site:.edu filetype:docx"
+      "site:.edu filetype:docx",
+      "site:.gov \"confidential\" filetype:pdf"
     ]
   },
   "finance_and_banking": {
@@ -205,7 +232,8 @@
       "filetype:xls salary",
       "filetype:csv account",
       "site:bank.* \"login\"",
-      "filetype:pdf financial report"
+      "filetype:pdf financial report",
+      "\"invoice\" filetype:xls"
     ]
   },
   "medical_and_healthcare": {
@@ -216,7 +244,8 @@
       "intitle:\"pacs\" \"login\"",
       "intitle:\"medical record\"",
       "site:.hospital filetype:pdf",
-      "filetype:xls \"patient\""
+      "filetype:xls \"patient\"",
+      "\"ehr\" \"login\""
     ]
   },
   "server_fingerprinting": {
@@ -232,6 +261,58 @@
       "inurl:.well-known/security.txt"
     ]
   },
+  "exposed_configs_and_secrets_files": {
+    "description": "common config files that leak credentials or secrets.",
+    "risk": "critical",
+    "sensitive": true,
+    "dorks": [
+      "file:.env",
+      "inurl:wp-config.php",
+      "intext:\"DB_PASSWORD\" filetype:php",
+      "filetype:ini \"password\"",
+      "filetype:conf \"password\"",
+      "filetype:yaml \"password\""
+    ]
+  },
+  "dashboards_and_admin_tools": {
+    "description": "exposed dashboards, analytics and admin tools (Kibana, Grafana, AWStats, phpmyadmin).",
+    "risk": "high",
+    "sensitive": true,
+    "dorks": [
+      "inurl:kibana",
+      "inurl:grafana",
+      "intitle:grafana",
+      "inurl:awstats",
+      "inurl:phpmyadmin",
+      "inurl:adminer",
+      "intitle:metabase"
+    ]
+  },
+  "databases_and_services": {
+    "description": "publicly accessible database/web service endpoints (mongo, redis, elastic).",
+    "risk": "high",
+    "sensitive": true,
+    "dorks": [
+      "intitle:Elasticsearch \"Index\"",
+      "inurl:_plugin",
+      "inurl:/_cat/indices",
+      "\"MongoDB\" \"server\" \"is running\"",
+      "inurl:/redis/cli",
+      "intitle:\"CouchDB\" \"Futon\""
+    ]
+  },
+  "dev_endpoints_and_debug_pages": {
+    "description": "dev consoles, swagger, debug endpoints and staging sites.",
+    "risk": "medium",
+    "dorks": [
+      "inurl:swagger.json",
+      "inurl:swagger-ui.html",
+      "inurl:api-docs",
+      "inurl:staging",
+      "inurl:dev.",
+      "intitle:\"Development\" \"Server\""
+    ]
+  },
   "miscellaneous": {
     "description": "other miscellaneous dorks and test searches.",
     "risk": "low",
@@ -242,7 +323,8 @@
       "ext:log",
       "ext:tmp",
       "ext:cfg",
-      "inurl:.gitignore"
+      "inurl:.gitignore",
+      "inurl:.htpasswd"
     ]
   }
 }

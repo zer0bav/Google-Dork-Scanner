@@ -19,7 +19,7 @@ from rich.text import Text
 DEFAULT_CONCURRENCY = 6
 DEFAULT_DELAY = 1.5
 # updated user-agent to mimic a real browser
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+USER_AGENT = "ChatGPT-User"
 # added more headers to better mimic a real browser request
 HEADERS = {
     "User-Agent": USER_AGENT,
@@ -385,6 +385,7 @@ def parse_args():
     p.add_argument("--dorks-file", default="dorks.json", help="path to dorks json file.")
     p.add_argument("--tor", action="store_true", help="route traffic through tor.")
     p.add_argument("--tor-port", type=int, default=9050, help="tor socks proxy port (default: 9050).")
+   # p.add_argument("--header",help="custom header to add to requests (format: 'Header: Value').", action="append")
     return p.parse_args()
 
 # banner
