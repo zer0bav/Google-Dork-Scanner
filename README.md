@@ -42,8 +42,8 @@ pip install aiohttp beautifulsoup4 rich brotli setuptools wheel
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/zer0bav/Google-Dorks-Scanner.git
-cd Google-Dorks-Scanner
+git clone https://github.com/zer0bav/Google-Dork-Scanner.git
+cd Google-Dork-Scanner
 ```
 
 2. Install dependencies:
@@ -68,7 +68,7 @@ pip install .
 ### Run GDS
 
 ```bash
-python gds.py -c files -t example.com -n 10 --snapshot
+python gds.py --google-api-key [your_google_api_key] --google-cx [your_google_cx_search_engine} -t example.com -n 10 --snapshot
 ```
 or
 
